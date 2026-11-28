@@ -1,6 +1,7 @@
 package ru.privatenull.pnrelics.command;
 
 import ru.privatenull.pnrelics.integration.Log;
+import net.kyori.adventure.identity.Identity;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -69,14 +70,8 @@ public final class RelicCommand {
 
     /** Отправитель Bukkit: игрок или консоль (так же вели себя прежние обработчики). */
     private static CommandSender bukkit(CommandContext context) {
-        if (!context.getSender().isConsole()) {
-            try {
-                Player player = Bukkit.getPlayer(java.util.UUID.fromString(context.getSender().getId()));
-                if (player != null) return player;
-            } catch (IllegalArgumentException notPlayer) {
-                // Не игрок (например, командный блок): обрабатывается как консоль.
-            }
-        }
+        Player player = context.getSender().get(Identity.UUID).map(Bukkit::getPlayer).orElse(null);
+        if (player != null) return player;
         return Bukkit.getConsoleSender();
     }
 
