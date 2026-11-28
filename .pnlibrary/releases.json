@@ -3,6 +3,29 @@
   "product": "pnrelics",
   "releases": [
     {
+      "version": "1.1.2",
+      "channel": "stable",
+      "description": "Переход на pnLibrary 0.1.0-dev.7 (API 3): нужна новая библиотека; плагин не будет обновляться на старой.",
+      "changelogUrl": "https://github.com/PnFolder/pnRelics/blob/main/.pnlibrary/changelogs/1.1.2.md",
+      "publishedAt": "2026-11-28T17:19:14Z",
+      "api": {
+        "minimum": 3,
+        "maximum": 3
+      },
+      "artifacts": [
+        {
+          "file": "pnRelics-1.1.2.jar",
+          "platform": "BUKKIT",
+          "java": {
+            "minimum": 17
+          },
+          "url": "https://github.com/PnFolder/pnRelics/releases/download/v1.1.2/pnRelics-1.1.2.jar",
+          "sha256": "7dfffdd8023a8904290908f2f7e30b8eff5c24687da1aa75fa52e3ec4cc58dee",
+          "size": 466787
+        }
+      ]
+    },
+    {
       "version": "1.1.0",
       "channel": "stable",
       "description": "Переход на pnLibrary 0.1.0-dev.6 (API 2): нужна новая библиотека.",
